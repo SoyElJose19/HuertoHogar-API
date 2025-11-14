@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  title: "HuertoHogar API"
+  description: "Documentación oficial de la API para el E-commerce HuertoHogar. Simula el backend para la aplicación React."
+  version: "1.0.0"
+
+servers:
+  - url: "https://api.huertohogar.cl/v1"
+    description: "Servidor de Producción (Ficticio)"
+  - url: "http://localhost:8080/api"
+    description: "Servidor de Desarrollo (Ficticio)"
+
+tags:
+  - name: "Tienda"
+    description: "Operaciones públicas de la tienda (productos, categorías)."
+  - name: "Admin"
+    description: "Operaciones del panel de administración (gestión de usuarios, órdenes)."
+  - name: "Órdenes"
+    description: "Operaciones de checkout y gestión de órdenes."
+
+paths:
+  /productos:
+    get:
+      tags:
+        - "Tienda"
+      summary: "Obtener lista de productos"
+      description: "Retorna todos los productos. Se puede filtrar por categoría."
+      parameters:
+        - in: query
+          name: categoria
+          schema:
+            type: string
+            example: "frutas"
+          description: "Filtrar productos por la clave de la categoría."
+      responses:
+        '200':
+          description: "Lista de productos."
+
+  /productos/{id}:
+    get:
+      tags:
+        - "Tienda"
+      summary: "Obtener un producto por ID"
+      description: "Retorna los detalles de un producto específico."
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            example: "FR001"
+          description: "ID del producto a obtener."
+      responses:
+        '200':
+          description: "Detalles del producto."
+        '404':
+          description: "Producto no encontrado."
+
+  /ordenes:
+    post:
+      tags:
+        - "Órdenes"
+      summary: "Crear una nueva orden (Checkout)"
+      description: "Recibe los datos del cliente y el carrito para procesar una nueva orden."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                cliente:
+                  type: object
+                  properties:
+                    nombre:
+                      type: string
+                    email:
+                      type: string
+                items:
+                  type: array
+                  items:
+                    type: object
+                total:
+                  type: number
+      responses:
+        '201':
+          description: "Orden creada exitosamente."
+
+  /admin/ordenes:
+    get:
+      tags:
+        - "Admin"
+        - "Órdenes"
+      summary: "Obtener todas las órdenes (Admin)"
+      description: "Retorna un listado de todas las órdenes recibidas."
+      responses:
+        '200':
+          description: "Listado de órdenes."
+
+  /admin/usuarios:
+    get:
+      tags:
+        - "Admin"
+      summary: "Obtener todos los usuarios (Admin)"
+      description: "Retorna un listado de todos los usuarios registrados."
+      responses:
+        '200':
+          description: "Listado de usuarios."
